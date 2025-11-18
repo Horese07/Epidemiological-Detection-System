@@ -250,4 +250,4 @@ Pour toute question ou problème :
 
 ---
 
-**⚠️ Avertissement :** Cette application est conçue pour des fins de surveillance épidémiologique dans un contexte sécurisé et anonyme. Respectez toujours les réglementations locales en matière de confidentialité et de santé publique.
+**⚠️ Avertissement :** Cette application est conçue pour des fins de surveillance épidémiologique dans un contexte sécurisé et anonyme. Respectez toujours les réglementations locales en matière de confidentialité et de santé publique
