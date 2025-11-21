@@ -6,6 +6,38 @@ part of 'api_service.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+ScanResponse _$ScanResponseFromJson(Map<String, dynamic> json) => ScanResponse(
+      auth: json['auth'] as String,
+      sessionToken: json['sessionToken'] as String,
+      userData: json['userData'] as Map<String, dynamic>,
+    );
+
+Map<String, dynamic> _$ScanResponseToJson(ScanResponse instance) =>
+    <String, dynamic>{
+      'auth': instance.auth,
+      'sessionToken': instance.sessionToken,
+      'userData': instance.userData,
+    };
+
+UserProfileResponse _$UserProfileResponseFromJson(Map<String, dynamic> json) =>
+    UserProfileResponse(
+      braceletId: json['braceletId'] as String,
+      name: json['name'] as String,
+      email: json['email'] as String,
+      university: json['university'] as String?,
+      department: json['department'] as String?,
+    );
+
+Map<String, dynamic> _$UserProfileResponseToJson(
+        UserProfileResponse instance) =>
+    <String, dynamic>{
+      'braceletId': instance.braceletId,
+      'name': instance.name,
+      'email': instance.email,
+      'university': instance.university,
+      'department': instance.department,
+    };
+
 AuthRequest _$AuthRequestFromJson(Map<String, dynamic> json) => AuthRequest(
       publicToken: json['publicToken'] as String,
       deviceId: json['deviceId'] as String,
@@ -70,7 +102,7 @@ class _ApiService implements ApiService {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'https://api.example.com';
+    baseUrl ??= 'http://10.101.0.192:8001';
   }
 
   final Dio _dio;
@@ -78,6 +110,72 @@ class _ApiService implements ApiService {
   String? baseUrl;
 
   final ParseErrorLogger? errorLogger;
+
+  @override
+  Future<ScanResponse> scanQRCode(String qrData) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'qr': qrData};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ScanResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/bracelet/scan',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ScanResponse _value;
+    try {
+      _value = ScanResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<UserProfileResponse> getUserProfile() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<UserProfileResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/user/me',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late UserProfileResponse _value;
+    try {
+      _value = UserProfileResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
 
   @override
   Future<AuthResponse> authenticate(AuthRequest request) async {

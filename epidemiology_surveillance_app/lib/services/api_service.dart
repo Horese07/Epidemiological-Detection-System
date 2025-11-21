@@ -4,12 +4,23 @@ import 'package:retrofit/retrofit.dart';
 import 'package:json_annotation/json_annotation.dart';
 import '../models/user.dart';
 import '../models/health_service.dart';
+import './security_service.dart';
 
 part 'api_service.g.dart';
 
-@RestApi(baseUrl: 'https://api.example.com') // À remplacer par votre API
+@RestApi(baseUrl: 'http://10.102.1.254:8080')
 abstract class ApiService {
   factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
+
+  // 🔓 PUBLIC: QR Code Scanning (Bracelet Router)
+  @GET('/api/bracelet/scan')
+  Future<ScanResponse> scanQRCode(
+    @Query('qr') String qrData,
+  );
+
+  // 🔒 PROTECTED: Get user profile (Protected Router)
+  @GET('/api/user/me')
+  Future<UserProfileResponse> getUserProfile();
 
   // Authentification
   @POST('/api/v1/auth')
@@ -42,6 +53,44 @@ abstract class ApiService {
   Future<void> deleteHistory(
     @Query('token') String publicToken,
   );
+}
+
+// 🔓 PUBLIC: Bracelet QR Scan Response
+@JsonSerializable()
+class ScanResponse {
+  final String auth;
+  final String sessionToken;
+  final Map<String, dynamic> userData;
+
+  ScanResponse({
+    required this.auth,
+    required this.sessionToken,
+    required this.userData,
+  });
+
+  factory ScanResponse.fromJson(Map<String, dynamic> json) => _$ScanResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$ScanResponseToJson(this);
+}
+
+// 🔒 PROTECTED: User Profile Response
+@JsonSerializable()
+class UserProfileResponse {
+  final String braceletId;
+  final String name;
+  final String email;
+  final String? university;
+  final String? department;
+
+  UserProfileResponse({
+    required this.braceletId,
+    required this.name,
+    required this.email,
+    this.university,
+    this.department,
+  });
+
+  factory UserProfileResponse.fromJson(Map<String, dynamic> json) => _$UserProfileResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$UserProfileResponseToJson(this);
 }
 
 @JsonSerializable()
@@ -114,16 +163,25 @@ class ApiClient {
     
     // Intercepteur pour ajouter les headers d'authentification
     _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) {
+      onRequest: (options, handler) async {
         // Ajouter les headers nécessaires
         options.headers['Content-Type'] = 'application/json';
         options.headers['Accept'] = 'application/json';
+        
+        // 🔐 NEW: Add JWT Bearer token if available
+        final token = await SecurityService.getSessionToken();
+        if (token != null && token.isNotEmpty) {
+          options.headers['Authorization'] = 'Bearer $token';
+          print('🔑 JWT Token added to request');
+        }
+        
         handler.next(options);
       },
       onError: (error, handler) {
         // Gérer les erreurs globalement
         if (error.response?.statusCode == 401) {
-          // Gérer l'erreur d'authentification
+          // Token expired or invalid - user should re-scan QR
+          print('❌ Unauthorized (401) - Token may be expired');
         }
         handler.next(error);
       },
@@ -133,6 +191,28 @@ class ApiClient {
   }
 
   static ApiService get instance => _apiService;
+
+  // 🔓 NEW: Scan QR code and authenticate with backend router
+  static Future<ScanResponse> scanQRCode(String qrData) async {
+    try {
+      print('🚀 Calling backend router: /api/bracelet/scan');
+      return await _apiService.scanQRCode(qrData);
+    } catch (e) {
+      print('❌ QR Scan failed: $e');
+      throw Exception('QR Scan failed: $e');
+    }
+  }
+
+  // 🔒 NEW: Get authenticated user profile from protected router
+  static Future<UserProfileResponse> getUserProfile() async {
+    try {
+      print('👤 Calling protected router: /api/user/me');
+      return await _apiService.getUserProfile();
+    } catch (e) {
+      print('❌ Failed to fetch user profile: $e');
+      throw Exception('Failed to fetch user profile: $e');
+    }
+  }
 
   // Méthode pour authentifier l'utilisateur
   static Future<String> authenticate(String publicToken, String deviceId) async {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:dio/dio.dart';
 import '../services/security_service.dart';
 import '../services/api_service.dart';
 import '../services/mqtt_service.dart';
@@ -78,47 +79,101 @@ class _QRScanScreenState extends State<QRScanScreen> {
     });
 
     try {
-      // Extraire le token public du QR code (8 premiers caractères)
-      final publicToken = qrData.trim();
-      if (publicToken.length < 8) {
-        throw Exception('QR code invalide');
-      }
-
-      // Générer un device ID unique
-      final deviceId = SecurityService.generateDeviceId();
+      print('✔ Step A — Scan QR using Flutter');
       
-      // Appeler l'API pour récupérer la clé privée
-      final privateKey = await ApiClient.authenticate(publicToken, deviceId);
+      // 🔹 Debug: Show raw QR (first 100 chars)
+      final displayLength = qrData.length > 100 ? 100 : qrData.length;
+      print('📱 Raw QR scanned (first $displayLength chars): ${qrData.substring(0, displayLength)}...');
       
-      // Stocker les informations de manière sécurisée
-      await SecurityService.storePrivateKey(privateKey);
-      await SecurityService.storePublicToken(publicToken);
+      // 🔹 Debug: Clean QR string (remove whitespace, line breaks)
+      final cleanedQr = qrData.replaceAll('\n', '').replaceAll('\r', '').trim();
+      print('🔍 Cleaned QR: ${cleanedQr.substring(0, displayLength > cleanedQr.length ? cleanedQr.length : displayLength)}...');
       
-      // Initialiser la connexion MQTT
-      await MQTTService.initialize();
-      await MQTTService.subscribeToTopics(publicToken);
+      // 🔹 Debug: Show QR length for sanity check
+      print('🔢 Raw QR length: ${qrData.length}');
+      print('🔢 Cleaned QR length: ${cleanedQr.length}');
       
-      // Naviguer vers le tableau de bord
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => DashboardScreen(
-              publicToken: publicToken,
-              deviceId: deviceId,
-            ),
-          ),
-        );
-      }
+      // ✔ Step B — Send QR to the FastAPI scanner
+      await _authenticateByQR(cleanedQr);
+      
     } catch (e) {
+      print('❌ QR Login error: $e');
       if (mounted) {
-        _showErrorDialog('Erreur', 'Impossible de connecter le bracelet. Veuillez réessayer.');
+        _showErrorDialog(
+          'Authentication Error',
+          'Failed to authenticate:\n$e\n\nBackend: http://10.102.1.254:8080',
+        );
       }
     } finally {
       setState(() {
         isProcessing = false;
         isScanning = false;
       });
+    }
+  }
+
+  /// ✔ Step B — Send QR to the FastAPI scanner
+  /// Calls /api/bracelet/scan endpoint
+  Future<void> _authenticateByQR(String encryptedQr) async {
+    try {
+      print('✔ Step B — Send QR to the FastAPI scanner');
+      print('🚀 Calling backend: http://10.102.1.254:8080/api/bracelet/scan');
+      
+      // Configure Dio with proper timeout
+      final dio = Dio(BaseOptions(
+        connectTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 30),
+      ));
+      
+      final response = await dio.get(
+        "http://10.102.1.254:8080/api/bracelet/scan",
+        queryParameters: {"qr": encryptedQr},
+      );
+
+      print('✅ Backend response received');
+      print('Response: ${response.data}');
+
+      // Extract contact data from backend response
+      final contactData = response.data["contact_data"];
+      if (contactData == null) {
+        throw Exception("No contact_data in response");
+      }
+
+      final braceletId = contactData['bracelet_id'] ?? contactData['from_hash'] ?? 'unknown';
+      
+      print('👤 Contact Data: $contactData');
+      print('🆔 Bracelet ID: $braceletId');
+
+      // Save bracelet ID locally
+      print('💾 Saving bracelet ID...');
+      await SecurityService.storeBraceletId(braceletId);
+
+      // Navigate to dashboard with contact data
+      print('🚀 Navigating to Dashboard...');
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DashboardScreen(
+              publicToken: braceletId,
+              deviceId: braceletId,
+            ),
+          ),
+        );
+        print('✅ Dashboard navigation initiated');
+      }
+
+    } catch (e) {
+      print("❌ QR Login error: $e");
+      print("❌ Error type: ${e.runtimeType}");
+      print("❌ Full error: ${e.toString()}");
+      if (mounted) {
+        _showErrorDialog(
+          'Erreur d\'authentification',
+          'Erreur: $e\n\nVérifiez:\n1. Backend run on 10.102.1.254:8080\n2. Firewall allows port 8080\n3. Device connected to same network',
+        );
+      }
     }
   }
 
@@ -132,7 +187,7 @@ class _QRScanScreenState extends State<QRScanScreen> {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              // Redémarrer le scan
+              // Restart scanning
               controller.start();
             },
             child: const Text('Réessayer'),

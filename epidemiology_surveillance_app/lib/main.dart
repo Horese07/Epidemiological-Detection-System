@@ -69,14 +69,12 @@ class _AuthWrapperState extends State<AuthWrapper> {
       );
     }
 
-    // BYPASS QR SCAN FOR DEVELOPMENT - Comment out to enable QR scanning
-    return DashboardScreen(
-      publicToken: 'DEV_PUBLIC_TOKEN_12345',
-      deviceId: 'DEV_DEVICE_ID_12345',
-    );
-    
-    // return _isAuthenticated 
-    //     ? const QRScanScreen() // En production, rediriger vers DashboardScreen
-    //     : const QRScanScreen();
+    // Show QR Scan Screen if NOT authenticated
+    return _isAuthenticated 
+         ? DashboardScreen(
+             publicToken: 'USER_TOKEN',
+             deviceId: 'USER_DEVICE_ID',
+           )
+         : const QRScanScreen();  // ← QR SCAN SCREEN (DEFAULT)
   }
 }

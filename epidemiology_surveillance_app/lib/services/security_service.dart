@@ -8,6 +8,8 @@ class SecurityService {
   static const _storage = FlutterSecureStorage();
   static const _privateKeyStorageKey = 'private_key';
   static const _publicTokenStorageKey = 'public_token';
+  static const _sessionTokenKey = 'session_token'; // 🔐 NEW: JWT token
+  static const _braceletIdKey = 'bracelet_id'; // 🔐 NEW: Bracelet ID
 
   // Générer un token public à partir de la clé privée
   static String generatePublicToken(String privateKey) {
@@ -117,5 +119,33 @@ class SecurityService {
     final privateKey = await getPrivateKey();
     final publicToken = await getPublicToken();
     return privateKey != null && publicToken != null;
+  }
+
+  // 🔐 NEW: Store JWT Session Token (from QR scan)
+  static Future<void> storeSessionToken(String token) async {
+    await _storage.write(key: _sessionTokenKey, value: token);
+  }
+
+  // 🔐 NEW: Retrieve JWT Session Token
+  static Future<String?> getSessionToken() async {
+    return await _storage.read(key: _sessionTokenKey);
+  }
+
+  // 🔐 NEW: Store Bracelet ID (linked to user)
+  static Future<void> storeBraceletId(String braceletId) async {
+    await _storage.write(key: _braceletIdKey, value: braceletId);
+  }
+
+  // 🔐 NEW: Retrieve Bracelet ID
+  static Future<String?> getBraceletId() async {
+    return await _storage.read(key: _braceletIdKey);
+  }
+
+  // 🔐 NEW: Clear all authentication data (including JWT)
+  static Future<void> clearAllAuth() async {
+    await _storage.delete(key: _privateKeyStorageKey);
+    await _storage.delete(key: _publicTokenStorageKey);
+    await _storage.delete(key: _sessionTokenKey);
+    await _storage.delete(key: _braceletIdKey);
   }
 }
