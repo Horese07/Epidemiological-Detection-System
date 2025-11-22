@@ -1,6 +1,6 @@
 # Application Mobile de Surveillance Épidémiologique
 
-## 📱 Description
+## 📱 Descriptio
 
 Application mobile sécurisée et anonyme développée en **Flutter** pour recevoir des alertes de contact Covid-like, consulter la qualité de l'environnement, et accéder à des services de santé. L'authentification se fait par **scan d'un QR-code** gravé sur chaque bracelet ESP32.
 
