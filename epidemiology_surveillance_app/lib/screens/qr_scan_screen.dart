@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:dio/dio.dart';
 import '../services/security_service.dart';
 import '../services/api_service.dart';
-import '../services/mqtt_service.dart';
 import 'dashboard_screen.dart';
 
 class QRScanScreen extends StatefulWidget {
@@ -112,42 +110,54 @@ class _QRScanScreenState extends State<QRScanScreen> {
     }
   }
 
-  /// ✔ Step B — Send QR to the FastAPI scanner
-  /// Calls /api/bracelet/scan endpoint
+  /// ✔ Step B — Send QR to the FastAPI scanner via POST
+  /// Calls POST /api/bracelet/scan endpoint
+  /// Backend Response:
+  /// {
+  ///   "auth": "success",
+  ///   "contact_data": {...},
+  ///   "session_token": "eyJhbGc...",
+  ///   "refresh_token": "eyJhbGc...",
+  ///   "token_type": "Bearer",
+  ///   "expires_in": 900,
+  ///   "refresh_expires_in": 604800,
+  ///   "timestamp": "2025-11-21T..."
+  /// }
   Future<void> _authenticateByQR(String encryptedQr) async {
     try {
       print('✔ Step B — Send QR to the FastAPI scanner');
-      print('🚀 Calling backend: http://10.102.1.254:8080/api/bracelet/scan');
+      print('🚀 Calling backend router: POST /api/bracelet/scan');
       
-      // Configure Dio with proper timeout
-      final dio = Dio(BaseOptions(
-        connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 30),
-      ));
+      // Call the ApiClient to scan QR code
+      final response = await ApiClient.scanQRCode(encryptedQr);
       
-      final response = await dio.get(
-        "http://10.102.1.254:8080/api/bracelet/scan",
-        queryParameters: {"qr": encryptedQr},
-      );
-
       print('✅ Backend response received');
-      print('Response: ${response.data}');
+      print('📦 Response: auth=${response.auth}, token=${response.sessionToken.substring(0, 20)}...');
 
       // Extract contact data from backend response
-      final contactData = response.data["contact_data"];
-      if (contactData == null) {
+      final contactData = response.userData;
+      if (contactData.isEmpty) {
         throw Exception("No contact_data in response");
       }
 
-      final braceletId = contactData['bracelet_id'] ?? contactData['from_hash'] ?? 'unknown';
+      // Get bracelet ID from contact data (from_hash or bracelet_id)
+      final braceletId = contactData['from_hash'] ?? 
+                        contactData['bracelet_id'] ?? 
+                        contactData['contact_id']?.toString() ?? 
+                        'unknown';
       
       print('👤 Contact Data: $contactData');
       print('🆔 Bracelet ID: $braceletId');
 
+      // 🔐 Save tokens to secure storage
+      print('💾 Saving authentication tokens...');
+      await SecurityService.storeSessionToken(response.sessionToken);
+      print('✅ Session token saved');
+
       // Save bracelet ID locally
       print('💾 Saving bracelet ID...');
       await SecurityService.storeBraceletId(braceletId);
+      print('✅ Bracelet ID saved: $braceletId');
 
       // Navigate to dashboard with contact data
       print('🚀 Navigating to Dashboard...');
@@ -156,7 +166,7 @@ class _QRScanScreenState extends State<QRScanScreen> {
           context,
           MaterialPageRoute(
             builder: (context) => DashboardScreen(
-              publicToken: braceletId,
+              publicToken: response.sessionToken,
               deviceId: braceletId,
             ),
           ),
@@ -164,14 +174,27 @@ class _QRScanScreenState extends State<QRScanScreen> {
         print('✅ Dashboard navigation initiated');
       }
 
-    } catch (e) {
-      print("❌ QR Login error: $e");
+    } on Exception catch (e) {
+      print("❌ QR Scan failed: $e");
       print("❌ Error type: ${e.runtimeType}");
       print("❌ Full error: ${e.toString()}");
+      
+      // Show user-friendly error message
+      String userMessage = 'Unknown error occurred';
+      if (e.toString().contains('404')) {
+        userMessage = 'Contact not found in database.\nPlease verify the QR code.';
+      } else if (e.toString().contains('Invalid')) {
+        userMessage = 'Invalid or corrupted QR code.\nPlease try again.';
+      } else if (e.toString().contains('Connection')) {
+        userMessage = 'Connection error.\nPlease check your internet and backend server.';
+      } else {
+        userMessage = e.toString();
+      }
+      
       if (mounted) {
         _showErrorDialog(
-          'Erreur d\'authentification',
-          'Erreur: $e\n\nVérifiez:\n1. Backend run on 10.102.1.254:8080\n2. Firewall allows port 8080\n3. Device connected to same network',
+          'Authentication Error',
+          userMessage,
         );
       }
     }

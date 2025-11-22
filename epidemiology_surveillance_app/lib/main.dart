@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'services/api_service.dart';
 import 'services/security_service.dart';
+import 'services/config_service.dart';
 import 'screens/qr_scan_screen.dart';
 import 'screens/dashboard_screen.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load configuration first
+  await ConfigService.initialize();
+  print('📝 Configuration loaded');
+  
   ApiClient.initialize();
   runApp(const MyApp());
 }

@@ -1,62 +1,10 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
-import 'package:retrofit/retrofit.dart';
-import 'package:json_annotation/json_annotation.dart';
-import '../models/user.dart';
 import '../models/health_service.dart';
 import './security_service.dart';
-
-part 'api_service.g.dart';
-
-@RestApi(baseUrl: 'http://10.102.1.254:8080')
-abstract class ApiService {
-  factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
-
-  // 🔓 PUBLIC: QR Code Scanning (Bracelet Router)
-  @GET('/api/bracelet/scan')
-  Future<ScanResponse> scanQRCode(
-    @Query('qr') String qrData,
-  );
-
-  // 🔒 PROTECTED: Get user profile (Protected Router)
-  @GET('/api/user/me')
-  Future<UserProfileResponse> getUserProfile();
-
-  // Authentification
-  @POST('/api/v1/auth')
-  Future<AuthResponse> authenticate(
-    @Body() AuthRequest request,
-  );
-
-  // Révoquer la clé
-  @POST('/api/v1/revoke')
-  Future<void> revokeKey(
-    @Body() RevokeRequest request,
-  );
-
-  // Signaler un faux positif
-  @POST('/api/v1/false-positive')
-  Future<void> reportFalsePositive(
-    @Body() FalsePositiveRequest request,
-  );
-
-  // Récupérer les services de santé à proximité
-  @GET('/api/v1/health-services')
-  Future<List<HealthService>> getHealthServices(
-    @Query('latitude') double latitude,
-    @Query('longitude') double longitude,
-    @Query('radius') double radius,
-  );
-
-  // Supprimer l'historique
-  @DELETE('/api/v1/history')
-  Future<void> deleteHistory(
-    @Query('token') String publicToken,
-  );
-}
+import './config_service.dart';
 
 // 🔓 PUBLIC: Bracelet QR Scan Response
-@JsonSerializable()
 class ScanResponse {
   final String auth;
   final String sessionToken;
@@ -68,12 +16,20 @@ class ScanResponse {
     required this.userData,
   });
 
-  factory ScanResponse.fromJson(Map<String, dynamic> json) => _$ScanResponseFromJson(json);
-  Map<String, dynamic> toJson() => _$ScanResponseToJson(this);
+  factory ScanResponse.fromJson(Map<String, dynamic> json) => ScanResponse(
+    auth: json['auth'] as String? ?? 'success',
+    sessionToken: json['session_token'] as String,
+    userData: json['contact_data'] as Map<String, dynamic>? ?? {},
+  );
+
+  Map<String, dynamic> toJson() => {
+    'auth': auth,
+    'session_token': sessionToken,
+    'contact_data': userData,
+  };
 }
 
 // 🔒 PROTECTED: User Profile Response
-@JsonSerializable()
 class UserProfileResponse {
   final String braceletId;
   final String name;
@@ -89,11 +45,23 @@ class UserProfileResponse {
     this.department,
   });
 
-  factory UserProfileResponse.fromJson(Map<String, dynamic> json) => _$UserProfileResponseFromJson(json);
-  Map<String, dynamic> toJson() => _$UserProfileResponseToJson(this);
+  factory UserProfileResponse.fromJson(Map<String, dynamic> json) => UserProfileResponse(
+    braceletId: json['bracelet_id'] as String,
+    name: json['name'] as String,
+    email: json['email'] as String,
+    university: json['university'] as String?,
+    department: json['department'] as String?,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'bracelet_id': braceletId,
+    'name': name,
+    'email': email,
+    'university': university,
+    'department': department,
+  };
 }
 
-@JsonSerializable()
 class AuthRequest {
   final String publicToken;
   final String deviceId;
@@ -103,11 +71,17 @@ class AuthRequest {
     required this.deviceId,
   });
 
-  factory AuthRequest.fromJson(Map<String, dynamic> json) => _$AuthRequestFromJson(json);
-  Map<String, dynamic> toJson() => _$AuthRequestToJson(this);
+  factory AuthRequest.fromJson(Map<String, dynamic> json) => AuthRequest(
+    publicToken: json['public_token'] as String,
+    deviceId: json['device_id'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'public_token': publicToken,
+    'device_id': deviceId,
+  };
 }
 
-@JsonSerializable()
 class AuthResponse {
   final String privateKey;
   final String publicKey;
@@ -119,11 +93,19 @@ class AuthResponse {
     required this.serverPublicKey,
   });
 
-  factory AuthResponse.fromJson(Map<String, dynamic> json) => _$AuthResponseFromJson(json);
-  Map<String, dynamic> toJson() => _$AuthResponseToJson(this);
+  factory AuthResponse.fromJson(Map<String, dynamic> json) => AuthResponse(
+    privateKey: json['private_key'] as String,
+    publicKey: json['public_key'] as String,
+    serverPublicKey: json['server_public_key'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'private_key': privateKey,
+    'public_key': publicKey,
+    'server_public_key': serverPublicKey,
+  };
 }
 
-@JsonSerializable()
 class RevokeRequest {
   final String publicToken;
   final String deviceId;
@@ -133,11 +115,17 @@ class RevokeRequest {
     required this.deviceId,
   });
 
-  factory RevokeRequest.fromJson(Map<String, dynamic> json) => _$RevokeRequestFromJson(json);
-  Map<String, dynamic> toJson() => _$RevokeRequestToJson(this);
+  factory RevokeRequest.fromJson(Map<String, dynamic> json) => RevokeRequest(
+    publicToken: json['public_token'] as String,
+    deviceId: json['device_id'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'public_token': publicToken,
+    'device_id': deviceId,
+  };
 }
 
-@JsonSerializable()
 class FalsePositiveRequest {
   final String alertId;
   final String publicToken;
@@ -149,26 +137,38 @@ class FalsePositiveRequest {
     required this.reason,
   });
 
-  factory FalsePositiveRequest.fromJson(Map<String, dynamic> json) => _$FalsePositiveRequestFromJson(json);
-  Map<String, dynamic> toJson() => _$FalsePositiveRequestToJson(this);
+  factory FalsePositiveRequest.fromJson(Map<String, dynamic> json) => FalsePositiveRequest(
+    alertId: json['alert_id'] as String,
+    publicToken: json['public_token'] as String,
+    reason: json['reason'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'alert_id': alertId,
+    'public_token': publicToken,
+    'reason': reason,
+  };
 }
 
 class ApiClient {
   static final Dio _dio = Dio();
-  static late ApiService _apiService;
+  static late String _baseUrl;
 
   static void initialize() {
+    // Base URL is loaded from ConfigService (config.env file)
+    _baseUrl = ConfigService.getBaseUrl();
+    
+    _dio.options.baseUrl = _baseUrl;
     _dio.options.connectTimeout = const Duration(seconds: 30);
     _dio.options.receiveTimeout = const Duration(seconds: 30);
     
-    // Intercepteur pour ajouter les headers d'authentification
+    // Interceptor for authentication headers
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
-        // Ajouter les headers nécessaires
         options.headers['Content-Type'] = 'application/json';
         options.headers['Accept'] = 'application/json';
         
-        // 🔐 NEW: Add JWT Bearer token if available
+        // 🔐 Add JWT Bearer token if available
         final token = await SecurityService.getSessionToken();
         if (token != null && token.isNotEmpty) {
           options.headers['Authorization'] = 'Bearer $token';
@@ -178,64 +178,70 @@ class ApiClient {
         handler.next(options);
       },
       onError: (error, handler) {
-        // Gérer les erreurs globalement
         if (error.response?.statusCode == 401) {
-          // Token expired or invalid - user should re-scan QR
           print('❌ Unauthorized (401) - Token may be expired');
         }
         handler.next(error);
       },
     ));
-    
-    _apiService = ApiService(_dio);
   }
 
-  static ApiService get instance => _apiService;
-
-  // 🔓 NEW: Scan QR code and authenticate with backend router
+  // 🔓 PUBLIC: Scan QR code with POST request
   static Future<ScanResponse> scanQRCode(String qrData) async {
     try {
-      print('🚀 Calling backend router: /api/bracelet/scan');
-      return await _apiService.scanQRCode(qrData);
-    } catch (e) {
-      print('❌ QR Scan failed: $e');
-      throw Exception('QR Scan failed: $e');
+      print('🚀 POST /api/bracelet/scan');
+      final response = await _dio.post(
+        '/api/bracelet/scan',
+        data: {'qr': qrData},
+      );
+      
+      if (response.statusCode == 200) {
+        print('✅ Backend response received');
+        return ScanResponse.fromJson(response.data);
+      } else {
+        throw Exception('Unexpected status: ${response.statusCode}');
+      }
+    } on DioException catch (e) {
+      print('❌ QR Scan failed: ${e.message}');
+      throw Exception('QR Scan failed: ${e.message}');
     }
   }
 
-  // 🔒 NEW: Get authenticated user profile from protected router
+  // 🔒 PROTECTED: Get user profile
   static Future<UserProfileResponse> getUserProfile() async {
     try {
-      print('👤 Calling protected router: /api/user/me');
-      return await _apiService.getUserProfile();
-    } catch (e) {
-      print('❌ Failed to fetch user profile: $e');
-      throw Exception('Failed to fetch user profile: $e');
+      print('👤 GET /api/user/me');
+      final response = await _dio.get('/api/user/me');
+      return UserProfileResponse.fromJson(response.data);
+    } on DioException catch (e) {
+      print('❌ Failed to fetch user profile: ${e.message}');
+      throw Exception('Failed to fetch user profile: ${e.message}');
     }
   }
 
-  // Méthode pour authentifier l'utilisateur
+  // Authenticate
   static Future<String> authenticate(String publicToken, String deviceId) async {
     try {
       final request = AuthRequest(publicToken: publicToken, deviceId: deviceId);
-      final response = await _apiService.authenticate(request);
-      return response.privateKey;
-    } catch (e) {
-      throw Exception('Erreur d\'authentification: $e');
+      final response = await _dio.post('/api/v1/auth', data: request.toJson());
+      final authResponse = AuthResponse.fromJson(response.data);
+      return authResponse.privateKey;
+    } on DioException catch (e) {
+      throw Exception('Authentication error: ${e.message}');
     }
   }
 
-  // Méthode pour révoquer la clé
+  // Revoke key
   static Future<void> revokeKey(String publicToken, String deviceId) async {
     try {
       final request = RevokeRequest(publicToken: publicToken, deviceId: deviceId);
-      await _apiService.revokeKey(request);
-    } catch (e) {
-      throw Exception('Erreur lors de la révocation: $e');
+      await _dio.post('/api/v1/revoke', data: request.toJson());
+    } on DioException catch (e) {
+      throw Exception('Revocation error: ${e.message}');
     }
   }
 
-  // Méthode pour signaler un faux positif
+  // Report false positive
   static Future<void> reportFalsePositive(String alertId, String publicToken, String reason) async {
     try {
       final request = FalsePositiveRequest(
@@ -243,27 +249,38 @@ class ApiClient {
         publicToken: publicToken,
         reason: reason,
       );
-      await _apiService.reportFalsePositive(request);
-    } catch (e) {
-      throw Exception('Erreur lors du signalement: $e');
+      await _dio.post('/api/v1/false-positive', data: request.toJson());
+    } on DioException catch (e) {
+      throw Exception('Report error: ${e.message}');
     }
   }
 
-  // Méthode pour récupérer les services de santé
+  // Get health services
   static Future<List<HealthService>> getHealthServices(double latitude, double longitude, double radius) async {
     try {
-      return await _apiService.getHealthServices(latitude, longitude, radius);
-    } catch (e) {
-      throw Exception('Erreur lors de la récupération des services: $e');
+      final response = await _dio.get(
+        '/api/v1/health-services',
+        queryParameters: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'radius': radius,
+        },
+      );
+      return (response.data as List).map((e) => HealthService.fromJson(e as Map<String, dynamic>)).toList();
+    } on DioException catch (e) {
+      throw Exception('Failed to fetch health services: ${e.message}');
     }
   }
 
-  // Méthode pour supprimer l'historique
+  // Delete history
   static Future<void> deleteHistory(String publicToken) async {
     try {
-      await _apiService.deleteHistory(publicToken);
-    } catch (e) {
-      throw Exception('Erreur lors de la suppression de l\'historique: $e');
+      await _dio.delete(
+        '/api/v1/history',
+        queryParameters: {'token': publicToken},
+      );
+    } on DioException catch (e) {
+      throw Exception('Delete history error: ${e.message}');
     }
   }
 }
