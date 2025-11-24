@@ -523,6 +523,94 @@ def get_notifications(uuid_bracelet: Optional[str] = None, lu: Optional[bool] = 
         return []
 
 
+def get_alertes_for_bracelet(uuid_bracelet: str, limit: int = 50) -> List[Dict]:
+    """Récupérer les alertes pertinentes pour un bracelet (ciblées ou générales)."""
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                cur.execute("SET search_path TO esp32, public;")
+                cur.execute(
+                    """
+                    SELECT
+                        a.alerte_id,
+                        a.titre,
+                        a.message,
+                        a.type_alerte,
+                        a.niveau_urgence,
+                        a.maladie,
+                        a.zone_id,
+                        z.nom AS zone_nom,
+                        a.uuid_cible,
+                        a.date_debut,
+                        a.date_fin,
+                        a.statut,
+                        a.created_at,
+                        n.notification_id,
+                        n.lu AS notification_lue,
+                        n.date_envoi AS notification_date_envoi,
+                        n.date_lecture AS notification_date_lecture
+                    FROM alertes a
+                    LEFT JOIN zones z ON a.zone_id = z.zone_id
+                    LEFT JOIN notifications n
+                        ON n.alerte_id = a.alerte_id
+                        AND n.uuid_bracelet = %s
+                    WHERE
+                        (a.uuid_cible IS NULL OR a.uuid_cible = %s)
+                        AND (a.statut = 'active' OR a.date_fin IS NULL OR a.date_fin >= NOW())
+                    ORDER BY a.date_debut DESC
+                    LIMIT %s
+                    """,
+                    (uuid_bracelet, uuid_bracelet, limit),
+                )
+                results = cur.fetchall()
+                alertes: List[Dict] = []
+                for row in results:
+                    alerte = dict(row)
+                    for date_field in [
+                        "date_debut",
+                        "date_fin",
+                        "created_at",
+                        "notification_date_envoi",
+                        "notification_date_lecture",
+                    ]:
+                        if alerte.get(date_field):
+                            alerte[date_field] = alerte[date_field].isoformat()
+                    alerte["est_personnalisee"] = bool(alerte.get("uuid_cible"))
+                    alerte["notification_lue"] = bool(alerte.get("notification_lue"))
+                    alertes.append(alerte)
+                return alertes
+    except Exception as e:
+        print(f"❌ Erreur lors de la récupération des alertes utilisateur: {e}")
+        return []
+
+
+def mark_notification_as_read(notification_id: int, uuid_bracelet: str) -> bool:
+    """Marquer une notification comme lue pour un bracelet donné."""
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SET search_path TO esp32, public;")
+                cur.execute(
+                    """
+                    UPDATE notifications
+                    SET lu = TRUE,
+                        date_lecture = NOW()
+                    WHERE notification_id = %s
+                      AND uuid_bracelet = %s
+                    RETURNING notification_id;
+                    """,
+                    (notification_id, uuid_bracelet),
+                )
+                updated = cur.fetchone()
+                if updated:
+                    conn.commit()
+                    return True
+                return False
+    except Exception as e:
+        print(f"❌ Erreur lors de la mise à jour de la notification: {e}")
+        return False
+
+
 def get_conseils(actif: bool = True, limit: int = 100) -> List[Dict]:
     """Récupérer les conseils périodiques."""
     try:

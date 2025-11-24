@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends, Header
+from fastapi import APIRouter, HTTPException, Depends, Header, Query
 from pydantic import BaseModel
 from typing import Optional
 import json
@@ -10,6 +10,11 @@ from api.auth import (
     create_refresh_token,
     verify_token,
     revoke_token
+)
+from core.database import (
+    get_notifications,
+    get_alertes_for_bracelet,
+    mark_notification_as_read,
 )
 
 router = APIRouter(prefix="/api/bracelet", tags=["Bracelet"])
@@ -52,6 +57,22 @@ def get_token_from_header(authorization: Optional[str] = Header(None)) -> str:
         raise HTTPException(status_code=401, detail="Invalid authorization header format")
     
     return parts[1]
+
+
+def _get_bracelet_id_from_token(authorization: str) -> str:
+    """Decode JWT token and return the associated bracelet UUID."""
+    token = get_token_from_header(authorization)
+    try:
+        decoded = verify_token(token)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=401, detail=f"Invalid token: {e}")
+    
+    bracelet_id = decoded.get("sub")
+    if not bracelet_id:
+        raise HTTPException(status_code=401, detail="Token is missing subject (bracelet id)")
+    return bracelet_id
 
 @router.get("/scan")
 def scan_encrypted(qr: str):
@@ -326,6 +347,119 @@ def get_all_contacts_by_from_hash(from_hash: str):
             "zones_involved": zones
         },
         "timestamp": datetime.utcnow().isoformat()
+    }
+
+
+@router.get("/conseils")
+def get_public_conseils(actif: bool = True, limit: int = 100):
+    """
+    💡 Get Public Health Advice (accessible sans authentification)
+    
+    Récupère les conseils de santé publics créés par les administrateurs.
+    Accessible à tous les utilisateurs sans authentification.
+    
+    **Paramètres:**
+    - `actif`: Filtrer uniquement les conseils actifs (défaut: True)
+    - `limit`: Nombre maximum de conseils à retourner (défaut: 100)
+    
+    **URL complète:**
+    ```
+    GET /api/bracelet/conseils?actif=true&limit=50
+    ```
+    
+    **Réponse:**
+    ```json
+    {
+      "total": 5,
+      "limit": 50,
+      "conseils": [
+        {
+          "conseil_id": 1,
+          "titre": "Lavez-vous les mains",
+          "contenu": "Lavez-vous les mains régulièrement...",
+          "categorie": "hygiene",
+          "frequence": "quotidien",
+          "priorite": 7,
+          "actif": true,
+          "created_at": "2025-11-21T10:00:00"
+        }
+      ],
+      "timestamp": "2025-11-21T12:00:00"
+    }
+    ```
+    """
+    try:
+        from core.database import get_conseils
+        conseils = get_conseils(actif=actif, limit=limit)
+        return {
+            "total": len(conseils),
+            "limit": limit,
+            "conseils": conseils,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erreur lors de la récupération des conseils: {str(e)}"
+        )
+
+
+@router.get("/notifications")
+def get_user_notifications(
+    authorization: str = Header(...),
+    lu: Optional[bool] = Query(None),
+    limit: int = Query(50, ge=1, le=200),
+):
+    """
+    📥 Récupérer les notifications associées à un bracelet authentifié.
+    """
+    bracelet_id = _get_bracelet_id_from_token(authorization)
+    notifications = get_notifications(uuid_bracelet=bracelet_id, lu=lu, limit=limit)
+    return {
+        "bracelet_id": bracelet_id,
+        "total": len(notifications),
+        "limit": limit,
+        "notifications": notifications,
+        "timestamp": datetime.utcnow().isoformat(),
+    }
+
+
+@router.post("/notifications/{notification_id}/read")
+def mark_notification_read(notification_id: int, authorization: str = Header(...)):
+    """
+    ✅ Marquer une notification comme lue.
+    """
+    bracelet_id = _get_bracelet_id_from_token(authorization)
+    updated = mark_notification_as_read(notification_id, bracelet_id)
+    if not updated:
+        raise HTTPException(
+            status_code=404,
+            detail="Notification introuvable pour ce bracelet",
+        )
+    return {
+        "notification_id": notification_id,
+        "bracelet_id": bracelet_id,
+        "status": "read",
+        "timestamp": datetime.utcnow().isoformat(),
+    }
+
+
+@router.get("/alerts")
+def get_user_alerts(
+    authorization: str = Header(...),
+    limit: int = Query(50, ge=1, le=200),
+):
+    """
+    🚨 Récupérer les alertes ciblées (ou générales) pour un bracelet authentifié.
+    """
+    bracelet_id = _get_bracelet_id_from_token(authorization)
+    alertes = get_alertes_for_bracelet(uuid_bracelet=bracelet_id, limit=limit)
+    return {
+        "bracelet_id": bracelet_id,
+        "total": len(alertes),
+        "limit": limit,
+        "alerts": alertes,
+        "timestamp": datetime.utcnow().isoformat(),
     }
 
 
