@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-jose[cryptography]
+cryptography
+pycryptodome
+pydantic
+requests
+qrcode[pil]
+pillow
+psycopg2-binary

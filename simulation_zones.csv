@@ -1,0 +1,6 @@
+zone_id,zone_name,location,pos_mac
+1,Hall Principal,"Building A, Floor 1",48:e7:29:97:de:f0
+2,Zone Quarantaine,"Building B, Floor 2",48:e7:29:97:de:f1
+3,Infirmerie,Outdoor Area,48:e7:29:97:de:f2
+4,Salle d'Attente,Medical Wing,48:e7:29:97:de:f3
+5,Entrée,Entry Gate,48:e7:29:97:de:f4

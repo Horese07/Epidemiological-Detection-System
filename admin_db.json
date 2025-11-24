@@ -1,0 +1,20 @@
+[
+  {
+    "admin_id": "ADMIN_001",
+    "encrypted_qr": "Lhh7r3bkJPaa/hlMckRqBQ==:ttocYCGgHVce8wWSnrk3iu+gcx5b9Jbek4pgaYSuVhPl3QwPQw1e9siViHfWoH9ffxVRCKAgzfbms6ozN1A1pP3VrqCWkQvP+ZPY5ilkJFrpiTEbliExg7KMkLB1yw7v1LAVFtAOENMvY6NLhfxUrtqTaZUoHg4sWMVv2Hai779gu+9nktgcZX5uiba4idY3raCCtHjJU6JgiosP/1C1YaXbqU7XlVjad3fBBBnIUOJW1uiOc/C7Yk/AgL+zM7aZt1xYcyoTgyIIx0x7Tavy1aYHV40HDDYekP/7mj1VDHO298Jvx5G6L7KCBQ==:+OUXlbE0+Aj1TgtJIC2+wQ==",
+    "data": {
+      "role": "admin",
+      "admin_id": "ADMIN_001",
+      "name": "Admin Principal",
+      "created_at": "2025-11-22 00:48:21.075683",
+      "permissions": [
+        "scan_patient",
+        "view_contacts",
+        "generate_alert",
+        "send_notifications"
+      ]
+    },
+    "created_at": "2025-11-22 00:48:21.075683",
+    "active": true
+  }
+]

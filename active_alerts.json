@@ -1,0 +1,54 @@
+[
+  {
+    "alert_id": 1765441522033,
+    "case_id": 1763677844,
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "real_contact_id": 1,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "disease_name": "COVID-19",
+    "severity": "moderate",
+    "exposure_risk": "medium",
+    "contact_details": {
+      "start_time": "2025-11-20T00:30:44.082556",
+      "end_time": "2025-11-20T00:35:14.082556",
+      "duration_min": 4.5,
+      "avg_distance_m": 1.6,
+      "min_distance_m": 1.2,
+      "max_distance_m": 2.0,
+      "ping_count": 10,
+      "zone_id": 1
+    },
+    "alert_status": "notified",
+    "created_at": "2025-11-20T23:30:44.189326",
+    "notified_at": "2025-11-20T23:30:44.194217",
+    "acknowledged_at": null,
+    "doctor_visited": false,
+    "doctor_visit_date": null
+  },
+  {
+    "alert_id": 1765441522033,
+    "case_id": 1763677844,
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "real_contact_id": 2,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "disease_name": "COVID-19",
+    "severity": "moderate",
+    "exposure_risk": "medium",
+    "contact_details": {
+      "start_time": "2025-11-20T00:40:44.082556",
+      "end_time": "2025-11-20T00:44:24.082556",
+      "duration_min": 3.6666666666666665,
+      "avg_distance_m": 1.5833333333333333,
+      "min_distance_m": 1.2,
+      "max_distance_m": 2.0,
+      "ping_count": 12,
+      "zone_id": 1
+    },
+    "alert_status": "notified",
+    "created_at": "2025-11-20T23:30:44.189326",
+    "notified_at": "2025-11-20T23:30:44.194217",
+    "acknowledged_at": null,
+    "doctor_visited": false,
+    "doctor_visit_date": null
+  }
+]

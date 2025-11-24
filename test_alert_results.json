@@ -1,0 +1,83 @@
+{
+  "timestamp": "2025-11-21T01:35:18.476112",
+  "test_results": [
+    {
+      "timestamp": "01:35:02",
+      "status": "\u2705 PASS",
+      "message": "Loaded 64 contacts from contacts_db.json",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:02",
+      "status": "\u2139\ufe0f  INFO",
+      "message": "Sample contact data",
+      "details": {
+        "contact_id": 1,
+        "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+        "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+        "distance_meters": 1.4,
+        "pos_id": 1,
+        "detected_at": "2025-11-20T00:30:44.082556"
+      }
+    },
+    {
+      "timestamp": "01:35:02",
+      "status": "\u274c FAIL",
+      "message": "QR scan error: [Errno 2] No such file or directory: 'qr_codes_data.json'",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:06",
+      "status": "\u274c FAIL",
+      "message": "Case report error: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/epidemic/case/report (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A90EE17970>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:10",
+      "status": "\u274c FAIL",
+      "message": "Get alerts error: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/epidemic/alerts/active (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A90EE2F3A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:10",
+      "status": "\u26a0\ufe0f  SKIP",
+      "message": "No alerts to acknowledge",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:10",
+      "status": "\u26a0\ufe0f  SKIP",
+      "message": "No alerts for doctor visit",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:14",
+      "status": "\u274c FAIL",
+      "message": "Get stats error: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/epidemic/stats (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A90EE2FD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:14",
+      "status": "\u26a0\ufe0f  SKIP",
+      "message": "No case_id from previous test",
+      "details": null
+    },
+    {
+      "timestamp": "01:35:18",
+      "status": "\u274c FAIL",
+      "message": "Get all alerts error: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/epidemic/alerts/all (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A90EE486A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+      "details": null
+    }
+  ],
+  "summary": {
+    "Load Data": "\u2705 PASS",
+    "QR Scan": "\u274c FAIL",
+    "Report Case": "\u274c FAIL",
+    "Active Alerts": "\u274c FAIL",
+    "Acknowledge Alert": "\u2705 PASS",
+    "Doctor Visit": "\u2705 PASS",
+    "Statistics": "\u274c FAIL",
+    "Case Contacts": "\u2705 PASS",
+    "All Alerts": "\u274c FAIL"
+  }
+}

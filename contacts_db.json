@@ -1,0 +1,538 @@
+[
+  {
+    "contact_id": 1,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.4,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:30:44.082556"
+  },
+  {
+    "contact_id": 2,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.6,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:31:14.082556"
+  },
+  {
+    "contact_id": 3,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.8,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:31:44.082556"
+  },
+  {
+    "contact_id": 4,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 2.0,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:32:14.082556"
+  },
+  {
+    "contact_id": 5,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.2,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:32:44.082556"
+  },
+  {
+    "contact_id": 6,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.4,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:33:14.082556"
+  },
+  {
+    "contact_id": 7,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.6,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:33:44.082556"
+  },
+  {
+    "contact_id": 8,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.8,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:34:14.082556"
+  },
+  {
+    "contact_id": 9,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 2.0,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:34:44.082556"
+  },
+  {
+    "contact_id": 10,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "490c8d13a5c8b05c8316674cdd1747e1dd98a33f75fff42ef7aa7a93d919f56e",
+    "distance_meters": 1.2,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:35:14.082556"
+  },
+  {
+    "contact_id": 11,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.4,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:40:44.082556"
+  },
+  {
+    "contact_id": 12,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.6,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:41:04.082556"
+  },
+  {
+    "contact_id": 13,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.8,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:41:24.082556"
+  },
+  {
+    "contact_id": 14,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 2.0,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:41:44.082556"
+  },
+  {
+    "contact_id": 15,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.2,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:42:04.082556"
+  },
+  {
+    "contact_id": 16,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.4,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:42:24.082556"
+  },
+  {
+    "contact_id": 17,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.6,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:42:44.082556"
+  },
+  {
+    "contact_id": 18,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.8,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:43:04.082556"
+  },
+  {
+    "contact_id": 19,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 2.0,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:43:24.082556"
+  },
+  {
+    "contact_id": 20,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.2,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:43:44.082556"
+  },
+  {
+    "contact_id": 21,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.4,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:44:04.082556"
+  },
+  {
+    "contact_id": 22,
+    "from_hash": "a7baef8b3b385187714710b0372d57d2df7385b44784631aaa0ac2c314301500",
+    "to_hash": "e0056d948c9c1999db745204d302cee342c3c027936662266015df1e097073e6",
+    "distance_meters": 1.6,
+    "pos_id": 1,
+    "detected_at": "2025-11-20T00:44:24.082556"
+  },
+  {
+    "contact_id": 23,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 1.8,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:50:44.082556"
+  },
+  {
+    "contact_id": 24,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 2.0,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:51:09.082556"
+  },
+  {
+    "contact_id": 25,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 1.2,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:51:34.082556"
+  },
+  {
+    "contact_id": 26,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 1.4,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:51:59.082556"
+  },
+  {
+    "contact_id": 27,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 1.6,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:52:24.082556"
+  },
+  {
+    "contact_id": 28,
+    "from_hash": "2c0550fe0697a3af9f1082d637583250adc2289d3307a2c3001e1b67856a513b",
+    "to_hash": "fd5cb2ccdee6beba5bfb7e43ede82d279520650d9586eaaec12a9dd6df925397",
+    "distance_meters": 1.8,
+    "pos_id": 2,
+    "detected_at": "2025-11-20T00:52:49.082556"
+  },
+  {
+    "contact_id": 29,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:04:04.082556"
+  },
+  {
+    "contact_id": 30,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:04:24.082556"
+  },
+  {
+    "contact_id": 31,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:04:44.082556"
+  },
+  {
+    "contact_id": 32,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:05:04.082556"
+  },
+  {
+    "contact_id": 33,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:05:24.082556"
+  },
+  {
+    "contact_id": 34,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:05:44.082556"
+  },
+  {
+    "contact_id": 35,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:06:04.082556"
+  },
+  {
+    "contact_id": 36,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:06:24.082556"
+  },
+  {
+    "contact_id": 37,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:06:44.082556"
+  },
+  {
+    "contact_id": 38,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:07:04.082556"
+  },
+  {
+    "contact_id": 39,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:07:24.082556"
+  },
+  {
+    "contact_id": 40,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:07:44.082556"
+  },
+  {
+    "contact_id": 41,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:08:04.082556"
+  },
+  {
+    "contact_id": 42,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:08:24.082556"
+  },
+  {
+    "contact_id": 43,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:08:44.082556"
+  },
+  {
+    "contact_id": 44,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:09:04.082556"
+  },
+  {
+    "contact_id": 45,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:09:24.082556"
+  },
+  {
+    "contact_id": 46,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:09:44.082556"
+  },
+  {
+    "contact_id": 47,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:10:04.082556"
+  },
+  {
+    "contact_id": 48,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:10:24.082556"
+  },
+  {
+    "contact_id": 49,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:10:44.082556"
+  },
+  {
+    "contact_id": 50,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:11:04.082556"
+  },
+  {
+    "contact_id": 51,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:11:24.082556"
+  },
+  {
+    "contact_id": 52,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:11:44.082556"
+  },
+  {
+    "contact_id": 53,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:12:04.082556"
+  },
+  {
+    "contact_id": 54,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 2.0,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:12:24.082556"
+  },
+  {
+    "contact_id": 55,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.2,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:12:44.082556"
+  },
+  {
+    "contact_id": 56,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.4,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:13:04.082556"
+  },
+  {
+    "contact_id": 57,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.6,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:13:24.082556"
+  },
+  {
+    "contact_id": 58,
+    "from_hash": "af3beb0c0e9f0334fedec293fc1dcb3ea102b7d00a92a31f3aa7f1f22115ee03",
+    "to_hash": "100ab3a05747e86ab052a166cd56c3056561bfba6675e3d358a319b8edaf35d4",
+    "distance_meters": 1.8,
+    "pos_id": 3,
+    "detected_at": "2025-11-20T01:13:44.082556"
+  },
+  {
+    "contact_id": 59,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 2.0,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:20:44.082556"
+  },
+  {
+    "contact_id": 60,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 1.2,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:21:14.082556"
+  },
+  {
+    "contact_id": 61,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 1.4,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:21:44.082556"
+  },
+  {
+    "contact_id": 62,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 1.6,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:22:14.082556"
+  },
+  {
+    "contact_id": 63,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 1.8,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:22:44.082556"
+  },
+  {
+    "contact_id": 64,
+    "from_hash": "c2743b490d7dfaadf5615403ebaaa64210fb5f56b6a061bc85f2715de9cac055",
+    "to_hash": "c4ccbf8c977f3f0f5f83229402a57ff375583e677d36476a0ffbf56dac59babf",
+    "distance_meters": 2.0,
+    "pos_id": 4,
+    "detected_at": "2025-11-20T01:23:14.082556"
+  },
+  {
+    "contact_id": "TEST_001",
+    "from_hash": "testuser1234567890123456789012345678901234567890123456789012345678",
+    "to_hash": "testcontact1234567890123456789012345678901234567890123456789012345678",
+    "distance_meters": "1.85",
+    "pos_id": "ZONE_001",
+    "detected_at": "2025-11-21 21:55:14.251435"
+  },
+  {
+    "contact_id": "demo_patient_existing",
+    "from_hash": "ef6a2e4c63a62ecfeb7439b513e3f88123f6e3fe96feb0cbcb6836b10a22d1b5",
+    "to_hash": "1eed1c18f35b9f212f28347198875ca8da9a8b05ff4a5f5eaa1af718f4a5b996",
+    "distance_meters": 1.6,
+    "pos_id": 5,
+    "detected_at": "2025-11-21T08:26:42.192583+01:00"
+  },
+  {
+    "contact_id": "demo_contact_existing",
+    "from_hash": "1eed1c18f35b9f212f28347198875ca8da9a8b05ff4a5f5eaa1af718f4a5b996",
+    "to_hash": "ef6a2e4c63a62ecfeb7439b513e3f88123f6e3fe96feb0cbcb6836b10a22d1b5",
+    "distance_meters": 1.8,
+    "pos_id": 5,
+    "detected_at": "2025-11-21T08:26:42.192583+01:00"
+  }
+]
