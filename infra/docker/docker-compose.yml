@@ -1,0 +1,118 @@
+version: "3.9"
+
+services:
+
+  ###########################################
+  # DATABASE : POSTGRESQL
+  ###########################################
+  postgres:
+    image: postgres:15
+    container_name: iot_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: iotuser
+      POSTGRES_PASSWORD: iotpass
+      POSTGRES_DB: iotdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - iot_net
+
+  ###########################################
+  # PGADMIN
+  ###########################################
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: iot_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    networks:
+      - iot_net
+    depends_on:
+      - postgres
+
+  ###########################################
+  # KAFKA + ZOOKEEPER (Pour local, dev)
+  ###########################################
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    restart: always
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - iot_net
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    restart: always
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    networks:
+      - iot_net
+
+  ###########################################
+  # BACKEND API (Flask ou FastAPI)
+  ###########################################
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend/Dockerfile
+    container_name: iot_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://iotuser:iotpass@postgres:5432/iotdb
+      KAFKA_BROKER: kafka:9092
+      EVENT_HUB_CONNECTION: ${EVENT_HUB_CONNECTION}
+    ports:
+      - "8000:8000"
+    networks:
+      - iot_net
+    depends_on:
+      - postgres
+      - kafka
+
+  ###########################################
+  # WORKER : consomme Event Hub / Kafka
+  ###########################################
+  worker:
+    build:
+      context: ../../backend
+      dockerfile: ../infra/docker/worker/Dockerfile
+    container_name: iot_worker
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://iotuser:iotpass@postgres:5432/iotdb
+      KAFKA_BROKER: kafka:9092
+      EVENT_HUB_CONNECTION: ${EVENT_HUB_CONNECTION}
+    networks:
+      - iot_net
+    depends_on:
+      - postgres
+      - kafka
+
+###########################################
+# NETWORK & VOLUMES
+###########################################
+networks:
+  iot_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
