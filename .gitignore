@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# ML Models (large files > 100MB)
+ML/models/*.pkl
+!ML/models/risk_model_agadir2025.pkl
+!ML/models/scaler_agadir2025.pkl
+
+# Large data files
+*.rar
+*.zip
+*.dat
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
